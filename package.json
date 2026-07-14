@@ -1,0 +1,32 @@
+{
+  "name": "ema-idmp-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for the EMA PMS Public API (FHIR R5) - EU medicinal product master data (IDMP).",
+  "type": "module",
+  "bin": {
+    "ema-idmp-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ema",
+    "pms",
+    "idmp",
+    "fhir",
+    "medicinal-products",
+    "spor"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  }
+}

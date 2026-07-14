@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ema-idmp": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\Users\\<YOU>\\Documents\\ema-pms-mcp\\src\\index.js"]
+    }
+  }
+}
