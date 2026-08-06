@@ -70,17 +70,25 @@ Env vars: `ANDROID_MCP_DEVICE`, `ANDROID_MCP_CONNECTION`, `ANDROID_MCP_HOST`.
 
 ## Tools exposed
 
-`State-Tool` (device + UI element snapshot), `Click-Tool`, `Long-Click-Tool`,
-`Type-Tool`, `Swipe-Tool`, `Drag-Tool`, `Press-Tool`, `Wait-Tool`,
-`Notification-Tool`, `Shell-Tool` (raw `adb shell`).
+Verified against **v3.4.6** by driving the server over stdio JSON-RPC
+(`tools/list`), not copied from the upstream README — which is stale and still
+documents the older `*-Tool` names (`State-Tool` now answers
+`Unknown tool`). Actual set:
+
+`ListDevices`, `ConnectDevice`, `Device`, `Snapshot` (device + UI element
+snapshot), `Click`, `ClickBySelector`, `LongClick`, `Swipe`, `Type`, `Drag`,
+`Press`, `Notification`, `Wait`, `WaitForElement`.
+
+Note there is **no** `Shell-Tool` in 3.4.6 despite the README listing one — the
+server does not expose arbitrary `adb shell` execution.
 
 ## Caveats
 
 - Device connection is lazy: the server starts and reports healthy with no
   device attached. Every tool call then fails until `adb devices` lists one.
   A green "Connected" in `claude mcp list` proves the process starts, not that
-  a phone is reachable.
-- `Shell-Tool` runs arbitrary `adb shell` commands on the device.
+  a phone is reachable. Observed with no device: `ListDevices` returns
+  "No devices found…", `Snapshot` errors with "No device configured."
 - Typical latency is 2–4 s per action.
 - On a WDAC-locked machine, `uvx` downloading and executing a Python
   interpreter and wheels may be blocked by policy; in that case install
