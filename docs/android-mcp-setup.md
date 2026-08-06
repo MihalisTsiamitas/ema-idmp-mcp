@@ -7,14 +7,44 @@ Android's Accessibility API (no screenshots/OCR needed).
 Unrelated to the `ema-idmp` server in this repo — kept here only as install
 documentation, since it was set up from this workspace.
 
+## Architecture
+
+The server runs on the **host**, not on the phone. It drives the device over
+ADB; nothing is installed on the phone as an app. On the first
+`ConnectDevice`, uiautomator2 3.7 pushes `u2.jar` to `/data/local/tmp/` and
+runs it via `app_process` (`uiautomator2/core.py:78`) — so despite the
+upstream README's mention of the Accessibility API, there is **no APK to
+install and no accessibility service to enable by hand**.
+
 ## Requirements
 
 - Python 3.13 (`uv`/`uvx` will fetch it automatically — no system install needed)
 - `uv` ≥ 0.5 on PATH
-- ADB. The `adbutils` dependency ships its own `adb` binary, so a separate
-  Platform-Tools install is optional.
+- **Android SDK Platform-Tools on the host PATH.** The bundled `adbutils` adb
+  is *not* sufficient: `android_mcp/mobile/service.py:19` shells out to
+  `adb` via `subprocess.run(['adb', 'devices'])` and raises
+  "adb not found" if it is not resolvable.
 - An Android 10+ device or emulator, USB debugging on, authorised
   (`adb devices` must show it as `device`, not `unauthorized`)
+
+## Phone-side setup
+
+1. Settings → About phone → tap **Build number** 7× to unlock Developer options
+2. Developer options → **USB debugging** ON
+3. Connect a **data** USB cable (charge-only cables show nothing at all)
+4. Accept the "Allow USB debugging?" prompt on the phone, ticking
+   "Always allow from this computer"
+5. `adb devices` must list the serial with state `device`.
+   `unauthorized` = step 4 was not accepted.
+
+Xiaomi/Redmi/POCO, Oppo, Realme and Vivo additionally need **"USB debugging
+(Security settings)"** enabled, otherwise the device is visible but taps and
+swipes are silently dropped. That toggle requires a signed-in vendor account
+and a SIM in the phone.
+
+Wireless (Android 11+): Developer options → Wireless debugging → Pair device
+with pairing code → `adb pair HOST:PORT`, enter the code, then
+`adb connect HOST:5555`.
 
 ## Register the server
 
