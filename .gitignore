@@ -2,3 +2,5 @@ node_modules/
 credentials.json
 .cache/
 *.log
+__pycache__/
+.pytest_cache/

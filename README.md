@@ -76,3 +76,10 @@ Claude Code:
 ```powershell
 claude mcp add ema-idmp -- "C:\Program Files\nodejs\node.exe" "C:\Users\<YOU>\Documents\ema-pms-mcp\src\index.js"
 ```
+
+## Also in this repo: `databricks-onprem/`
+
+Notebooks + a small Python library to read **on-prem SQL Server and file
+shares directly from Azure Databricks**, bypassing Azure Data Factory and the
+Self-hosted Integration Runtime. See
+[`databricks-onprem/README.md`](databricks-onprem/README.md) (in Greek).
