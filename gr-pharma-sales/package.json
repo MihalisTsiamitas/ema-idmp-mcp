@@ -1,0 +1,12 @@
+{
+  "name": "gr-pharma-sales",
+  "version": "0.1.0",
+  "description": "Legal pharmacy/drug sales data pipeline for Greece: your own myDATA (AADE e-invoicing) + ERP + public EOF/EOPYY totals. No third-party invoice access.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "mydata:pull": "node scripts/pull-mydata.js"
+  },
+  "license": "UNLICENSED"
+}

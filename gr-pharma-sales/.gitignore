@@ -1,0 +1,6 @@
+credentials.json
+node_modules/
+data/*.xml
+data/*.csv
+!data/sample-*.xml
+!data/sample-*.csv
