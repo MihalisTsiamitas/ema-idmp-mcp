@@ -1,0 +1,217 @@
+/* =====================================================================
+   ELPEN Design System — standalone theme
+   Drop this file into any app: <link rel="stylesheet" href="elpen-theme.css">
+   Everything is driven by the CSS custom properties in :root, so you can
+   restyle a whole app by changing tokens, or by applying the component
+   classes below to your existing markup.
+   Light + dark mode included (toggle with data-theme on <html>).
+   ===================================================================== */
+
+/* ============ 1. TOKENS ============ */
+:root{
+  /* brand palette (from the ELPEN presentation) */
+  --brand-deep:#12492F;   /* deep green   */
+  --brand-teal:#55A79B;   /* teal         */
+  --brand-mint:#B9E0A8;   /* light green  */
+  --brand-wash:#EDF4F1;   /* mint wash    */
+  --brand-stone:#E8ECE6;  /* grey-green   */
+  --brand-line:#D8DED8;   /* border grey  */
+
+  /* semantic roles — reference these, not the raw brand vars, in app code */
+  --c-bg:#FFFFFF; --c-surface:var(--brand-wash); --c-border:var(--brand-line);
+  --c-text:#12492F; --c-muted:#5C7268;
+  --c-primary:var(--brand-deep); --c-primary-hover:#0D3723; --c-primary-fg:#FFFFFF;
+  --c-accent:var(--brand-teal); --c-accent-fg:#FFFFFF;
+  --c-success:#3E8E5A; --c-warn:#B8860B; --c-danger:#B23A2F;
+
+  /* type */
+  --font:Calibri,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1rem;
+  --fs-lg:1.25rem; --fs-xl:1.75rem; --fs-2xl:2.5rem;
+
+  /* spacing */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-8:48px; --sp-10:64px;
+
+  /* radius / shadow / motion */
+  --r-sm:6px; --r-md:10px; --r-lg:16px; --r-full:999px;
+  --shadow-sm:0 1px 2px rgba(18,73,47,.08);
+  --shadow-md:0 4px 16px rgba(18,73,47,.12);
+  --shadow-lg:0 12px 32px rgba(18,73,47,.18);
+  --transition:.18s cubic-bezier(.4,0,.2,1);
+  --container:1120px;
+}
+[data-theme="dark"]{
+  --c-bg:#0A1F16; --c-surface:#12291E; --c-border:#254636;
+  --c-text:#EAF3ED; --c-muted:#9CBBAC;
+  --c-primary:var(--brand-teal); --c-primary-hover:#6FBCB0; --c-primary-fg:#062117;
+  --c-accent:var(--brand-mint); --c-accent-fg:#0A1F16;
+  --c-success:#7FCB99;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+  --shadow-md:0 4px 16px rgba(0,0,0,.55);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.65);
+}
+
+/* ============ 2. RESET ============ */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font); font-size:var(--fs-md); line-height:1.6;
+  color:var(--c-text); background:var(--c-bg);
+  -webkit-font-smoothing:antialiased;
+  transition:background var(--transition),color var(--transition);
+}
+img,svg,video{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--c-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ 3. LAYOUT ============ */
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--sp-5)}
+.stack>*+*{margin-top:var(--sp-4)}
+.row{display:flex;gap:var(--sp-3);align-items:center}
+.row-between{display:flex;gap:var(--sp-3);align-items:center;justify-content:space-between}
+.grid{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.section{padding-block:var(--sp-10)}
+.center{display:grid;place-items:center;min-height:100dvh}
+
+/* ============ 4. TYPOGRAPHY ============ */
+h1,.h1{font-size:var(--fs-2xl);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+h2,.h2{font-size:var(--fs-xl);line-height:1.25;font-weight:650}
+h3,.h3{font-size:var(--fs-lg);line-height:1.35;font-weight:600}
+.muted{color:var(--c-muted)}
+.small{font-size:var(--fs-sm)}
+.mono{font-family:var(--font-mono);font-size:var(--fs-sm)}
+.eyebrow{font-size:var(--fs-xs);font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--c-accent)}
+
+/* ============ 5. COMPONENTS ============ */
+/* --- buttons --- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  padding:10px 18px;border:1px solid transparent;border-radius:var(--r-md);
+  background:var(--c-primary);color:var(--c-primary-fg);
+  font-size:var(--fs-sm);font-weight:600;cursor:pointer;
+  transition:background var(--transition),transform var(--transition);
+}
+.btn:hover{background:var(--c-primary-hover);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-accent{background:var(--c-accent);color:var(--c-accent-fg)}
+.btn-secondary{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+.btn-secondary:hover{background:var(--c-border)}
+.btn-ghost{background:transparent;color:var(--c-text)}
+.btn-ghost:hover{background:var(--c-surface)}
+.btn-danger{background:var(--c-danger);color:#fff}
+.btn-sm{padding:6px 12px;font-size:var(--fs-xs)}
+.btn-lg{padding:14px 26px;font-size:var(--fs-md)}
+
+/* --- cards & stats --- */
+.card{
+  background:var(--c-surface);border:1px solid var(--c-border);
+  border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-sm);
+}
+.card-hover{transition:box-shadow var(--transition),transform var(--transition)}
+.card-hover:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card-accent{border-top:3px solid var(--c-accent)}
+.stat{background:var(--c-bg);border:1px solid var(--c-border);
+  border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-sm)}
+.stat-value{font-size:var(--fs-2xl);font-weight:700;line-height:1.1;color:var(--c-primary)}
+
+/* --- forms --- */
+.field{display:flex;flex-direction:column;gap:var(--sp-2)}
+.label{font-size:var(--fs-sm);font-weight:600}
+.input,.select,.textarea{
+  width:100%;padding:10px 12px;background:var(--c-bg);
+  border:1px solid var(--c-border);border-radius:var(--r-md);
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.input:focus,.select:focus,.textarea:focus{
+  outline:none;border-color:var(--c-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--c-accent) 25%,transparent);
+}
+.textarea{min-height:110px;resize:vertical}
+.hint{font-size:var(--fs-xs);color:var(--c-muted)}
+.error{font-size:var(--fs-xs);color:var(--c-danger)}
+
+/* --- badges --- */
+.badge{
+  display:inline-flex;align-items:center;gap:var(--sp-1);
+  padding:3px 10px;border-radius:var(--r-full);
+  font-size:var(--fs-xs);font-weight:600;
+  background:var(--brand-stone);color:var(--brand-deep);border:1px solid var(--c-border);
+}
+[data-theme="dark"] .badge{background:var(--c-surface);color:var(--c-text)}
+.badge-mint{background:var(--brand-mint);color:var(--brand-deep);border-color:transparent}
+.badge-teal{background:var(--brand-teal);color:#fff;border-color:transparent}
+.badge-deep{background:var(--brand-deep);color:#fff;border-color:transparent}
+.badge-warn{background:#FBF1D6;color:#7A5B06;border-color:transparent}
+.badge-danger{background:#FAE4E1;color:#8E2C23;border-color:transparent}
+
+/* --- tables --- */
+.table-wrap{overflow-x:auto;border:1px solid var(--c-border);border-radius:var(--r-lg)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--c-border)}
+th{background:var(--brand-deep);color:#fff;font-weight:650;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--c-surface)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--brand-stone)}
+[data-theme="dark"] tbody tr:hover{background:#1B3628}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- navbar + brand/logo ---
+   The navbar is deep green, so a coloured logo needs a light backing.
+   .brand-chip gives the logo a small white plate that works with any
+   logo colour. If your logo is a single solid dark colour and you'd
+   rather show it white directly on the bar, drop the chip and add the
+   .brand-logo--invert helper instead. */
+.navbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--brand-deep);color:#fff;
+  border-bottom:3px solid var(--brand-teal);
+}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:60px}
+.navbar a,.navbar .btn-ghost{color:#fff}
+.navbar .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.brand{display:inline-flex;align-items:center;gap:var(--sp-3);font-weight:750;letter-spacing:-.01em}
+.brand-chip{background:#fff;border-radius:var(--r-sm);padding:5px 9px;
+  display:inline-flex;align-items:center;box-shadow:var(--shadow-sm)}
+.brand-logo{height:28px;width:auto;display:block}
+.brand-logo--invert{filter:brightness(0) invert(1)} /* force a monochrome logo to white */
+
+/* --- app shell (navbar + sidebar + main) --- */
+.app-shell{display:grid;grid-template-columns:240px 1fr;min-height:100dvh}
+.sidebar{background:var(--c-surface);border-right:1px solid var(--c-border);padding:var(--sp-4)}
+.nav-link{display:block;padding:9px 12px;border-radius:var(--r-sm);color:var(--c-text);font-size:var(--fs-sm)}
+.nav-link:hover{background:var(--brand-stone);text-decoration:none}
+.nav-link.active{background:var(--brand-teal);color:#fff;font-weight:600}
+.main{padding:var(--sp-6) var(--sp-5)}
+@media (max-width:768px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* --- hero --- */
+.hero{background:linear-gradient(135deg,var(--brand-deep),var(--brand-teal));
+  color:#fff;padding:var(--sp-10) 0;border-radius:var(--r-lg)}
+.hero h1{color:#fff}
+.hero .muted{color:rgba(255,255,255,.78)}
+
+/* --- loading / feedback --- */
+.skeleton{background:linear-gradient(90deg,var(--c-surface),var(--c-border),var(--c-surface));
+  background-size:200% 100%;animation:sh 1.3s infinite;border-radius:var(--r-sm);height:1em}
+@keyframes sh{to{background-position:-200% 0}}
+.spinner{width:20px;height:20px;border:2px solid var(--c-border);
+  border-top-color:var(--c-accent);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.toast-area{position:fixed;bottom:var(--sp-5);right:var(--sp-5);z-index:100;display:grid;gap:var(--sp-2)}
+.toast{background:var(--c-bg);border:1px solid var(--c-border);border-left:3px solid var(--brand-teal);
+  border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:var(--shadow-lg);font-size:var(--fs-sm)}
+
+/* ============ 6. UTILITIES ============ */
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.text-center{text-align:center}
+.w-full{width:100%}
+.mt-0{margin-top:0}.mt-4{margin-top:var(--sp-4)}.mt-6{margin-top:var(--sp-6)}

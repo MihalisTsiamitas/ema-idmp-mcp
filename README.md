@@ -7,7 +7,7 @@ dose forms, packages.
 
 Built for Claude Desktop / Claude Code on a WDAC-restricted machine: pure
 Node.js (no native modules), run with the system `node.exe` from
-`C:\Program Files\nodejs`.
+`C:\Program Files\nodejs` (Node 20 or newer).
 
 ## Tools
 
@@ -19,6 +19,36 @@ Node.js (no native modules), run with the system `node.exe` from
 | `ema_get_substance` | The `ema-pms-substance` skill flow: name → first match → ingredients as Πεδίο/Τιμή/Ερμηνεία rows. |
 | `ema_resolve_spor_code` | Resolve SPOR codes via the built-in verified map; honest `unknown` otherwise. No args → dump the whole map. |
 | `ema_auth_status` | Credentials/token/API health + client-secret expiry countdown (warns < 90 days). Never prints the secret. |
+| `ema_show_product` | **Widget.** Shows one product as an interactive card in the chat: authorisations, substances & strengths, administrable forms, packages, names per country, indication. |
+| `ema_show_results` | **Widget.** Runs a search (same filters as `ema_search_products`) and shows a table: sort, filter loaded rows, load more pages, click a row to open the product card. |
+
+## Widgets (MCP Apps)
+
+`ema_show_product` and `ema_show_results` render an interactive widget inside
+the conversation ([MCP Apps](https://github.com/modelcontextprotocol/ext-apps)
+extension). The data tools above stay widget-free on purpose: a skill can call
+them many times without filling the chat with cards, then call a `show` tool
+once to present the result. Suggested line for a skill's `SKILL.md`:
+
+> At the end, call `ema_show_product` (one product) or `ema_show_results`
+> (a list) so the user sees the result in the interactive viewer.
+
+- **Where it shows:** Claude Desktop (local stdio server, as installed here)
+  and other MCP Apps hosts. Hosts without MCP Apps support (e.g. Claude Code
+  in a terminal) just get the text summary the tool also returns.
+- **How it is built:** `src/ui/index.js` serves `ui://ema-idmp/viewer.html`,
+  assembled at runtime from `src/ui/viewer.html`, `viewer.css`, `viewer.js`,
+  the ELPEN theme (`elpen-theme.css`) and the `@modelcontextprotocol/ext-apps`
+  browser bundle from `node_modules`, all inlined into one page. No build step,
+  no native modules, no network access from the widget: it only talks to this
+  server through the host.
+- **Readable codes:** before showing, the server resolves SPOR RMS codes (dose
+  forms, countries, units, statuses...) via the SPOR guest API and substance
+  names via the SMS export, best-effort with a time limit. Codes it cannot
+  resolve are shown raw. MAH/regulator stay as OMS `LOC-...` ids (resolving
+  them needs a SPOR account).
+- **Check:** `npm run ui-check` starts the server like Claude Desktop does and
+  verifies the widget wiring (no EMA credentials needed).
 
 ## API facts (from the official OpenAPI documentation)
 
@@ -66,6 +96,7 @@ via EMA before `secretExpires`, update `credentials.json`, done. The
 ```powershell
 & "C:\Program Files\nodejs\npm.cmd" install   # in this folder
 & "C:\Program Files\nodejs\node.exe" scripts\smoke.js   # live API smoke test
+& "C:\Program Files\nodejs\node.exe" scripts\ui-check.js   # widget wiring check (offline)
 ```
 
 Claude Desktop — merge into `%APPDATA%\Claude\claude_desktop_config.json`

@@ -21,6 +21,7 @@ import {
 import { TERM_LABELS, LIST_SYSTEMS, labelForCode, labelForSystem } from "./spor-codes.js";
 import { resolveTerm, listIdFromSystem } from "./spor-rms.js";
 import { resolveSubstance, searchSubstances, ensureCsv } from "./spor-sms.js";
+import { registerUi } from "./ui/index.js";
 
 const server = new McpServer({
   name: "ema-idmp-mcp",
@@ -311,6 +312,10 @@ server.registerTool(
     }
   },
 );
+
+// Display tools with an interactive widget (MCP Apps): ema_show_product,
+// ema_show_results. See src/ui/index.js.
+registerUi(server, { filters: FILTERS });
 
 async function main() {
   const transport = new StdioServerTransport();
